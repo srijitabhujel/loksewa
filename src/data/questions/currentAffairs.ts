@@ -1,0 +1,108 @@
+import type { Question } from '../../types';
+
+export const CURRENT_AFFAIRS_QUESTIONS: Question[] = [
+  {
+    id: 'ca-01',
+    subject: 'current-affairs',
+    topic: 'Census and demographics',
+    topicNe: 'जनगणना र तथ्याङ्क',
+    difficulty: 'easy',
+    exams: ['kharidar', 'nayab-subba', 'section-officer'],
+    sourceType: 'original',
+    year: 2023,
+    sourceNote: 'National Population and Housing Census 2078 BS (Final Report, National Statistics Office Nepal)',
+    question: {
+      en: 'According to the final report of Nepal’s National Census 2078 BS (2021), what is Nepal’s total population?',
+      ne: 'राष्ट्रिय जनगणना २०७८ को अन्तिम नतिजा अनुसार नेपालको कुल जनसंख्या कति छ?',
+    },
+    options: [
+      { en: '26,494,504' },
+      { en: '28,982,771' },
+      { en: '29,164,578' },
+      { en: '30,034,989' },
+    ],
+    correctIndex: 2,
+    explanation: {
+      en: 'The final census report released in March 2023 recorded Nepal’s total population at 29,164,578 (14,253,551 male and 14,911,027 female).',
+      ne: '२०७८ को अन्तिम जनगणना अनुसार नेपालको कुल जनसंख्या २,९१,६४,५७८ रहेको छ।',
+    },
+  },
+  {
+    id: 'ca-02',
+    subject: 'current-affairs',
+    topic: 'Census and demographics',
+    topicNe: 'जनगणना र तथ्याङ्क',
+    difficulty: 'medium',
+    exams: ['nayab-subba', 'section-officer', 'kharidar'],
+    sourceType: 'original',
+    year: 2023,
+    sourceNote: 'National Population and Housing Census 2078 BS (Final Report)',
+    question: {
+      en: 'What was Nepal’s overall literacy rate (population aged 5 years and above) in the 2078 BS (2021) final census report?',
+      ne: 'राष्ट्रिय जनगणना २०७८ अनुसार नेपालको साक्षरता दर (५ वर्ष र माथि) कति प्रतिशत छ?',
+    },
+    options: [
+      { en: '65.9%' },
+      { en: '76.2%' },
+      { en: '81.4%' },
+      { en: '71.8%' },
+    ],
+    correctIndex: 1,
+    explanation: {
+      en: 'The 2078 BS final census report recorded an overall literacy rate of 76.2% (male 83.6%, female 69.4%).',
+      ne: 'जनगणना २०७८ अनुसार नेपालको कुल साक्षरता दर ७६.२% (पुरुष ८३.६% र महिला ६९.४%) छ।',
+    },
+  },
+  {
+    id: 'ca-03',
+    subject: 'current-affairs',
+    topic: 'Census and demographics',
+    topicNe: 'जनगणना र तथ्याङ्क',
+    difficulty: 'medium',
+    exams: ['nayab-subba', 'section-officer'],
+    sourceType: 'original',
+    year: 2023,
+    sourceNote: 'National Population and Housing Census 2078 BS (Final Report)',
+    question: {
+      en: 'What annual population growth rate was recorded in Nepal’s 2078 BS (2021) census?',
+      ne: 'राष्ट्रिय जनगणना २०७८ अनुसार नेपालको वार्षिक जनसंख्या वृद्धिदर कति प्रतिशत छ?',
+    },
+    options: [
+      { en: '0.92%' },
+      { en: '1.35%' },
+      { en: '1.62%' },
+      { en: '0.45%' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      en: 'The annual population growth rate declined from 1.35% in 2011 to 0.92% in the 2021 (2078 BS) census.',
+      ne: 'वार्षिक जनसंख्या वृद्धिदर ०.९२% रहेको छ (२०६८ मा १.३५% थियो)।',
+    },
+  },
+  {
+    id: 'ca-04',
+    subject: 'current-affairs',
+    topic: 'National milestones',
+    topicNe: 'राष्ट्रिय उपलब्धिहरू',
+    difficulty: 'medium',
+    exams: ['kharidar', 'nayab-subba', 'section-officer'],
+    sourceType: 'original',
+    year: 2023,
+    sourceNote: 'National Population and Housing Census 2078 BS (Final Report)',
+    question: {
+      en: 'What population density (persons per sq. km) was reported in Nepal’s 2078 BS (2021) final census?',
+      ne: 'जनगणना २०७८ अनुसार नेपालको जनघनत्व (प्रति वर्ग कि.मि.) कति छ?',
+    },
+    options: [
+      { en: '157' },
+      { en: '180' },
+      { en: '214' },
+      { en: '198' },
+    ],
+    correctIndex: 3,
+    explanation: {
+      en: 'The National Statistics Office recorded a population density of 198 persons per square kilometer in the 2078 BS census report (up from 180 in 2068 BS).',
+      ne: 'नेपालको जनघनत्व १९८ जना प्रति वर्ग कि.मि. रहेको छ।',
+    },
+  },
+];

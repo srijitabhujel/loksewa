@@ -1,0 +1,6 @@
+{
+  "name": "LokSewa Prep Nepal",
+  "description": "An independent, free self-study platform for Nepal's Lok Sewa preparation featuring interactive IQ reasoning with SVG diagrams, subject-wise notes, Nepal history timeline, 100+ verified practice questions, mock examinations, and personal revision tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
