@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
+import { HistoryNavBar } from './components/HistoryNavBar';
 import { Navbar } from './components/Navbar';
 import { ExamDetailPage } from './pages/ExamDetailPage';
 import { HomePage } from './pages/HomePage';
@@ -28,10 +29,95 @@ import {
   toggleBookmarkInState,
 } from './utils/storage';
 
+function routesEqual(a: RoutePage, b: RoutePage): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
 export default function App() {
-  const [route, setRoute] = useState<RoutePage>({ view: 'home' });
+  const [history, setHistory] = useState<RoutePage[]>([{ view: 'home' }]);
+  const [historyIndex, setHistoryIndex] = useState(0);
   const [lang, setLang] = useState<Language>(() => loadLanguage());
   const [progress, setProgress] = useState<UserProgressData>(() => loadProgress());
+
+  const route = history[historyIndex] ?? { view: 'home' };
+  const canGoBack = historyIndex > 0;
+  const canGoForward = historyIndex < history.length - 1;
+
+  const navigate = useCallback(
+    (next: RoutePage) => {
+      setHistory((prevHistory) => {
+        const current = prevHistory[historyIndex];
+        if (current && routesEqual(current, next)) return prevHistory;
+        const sliced = prevHistory.slice(0, historyIndex + 1);
+        const updated = [...sliced, next];
+        const nextIdx = updated.length - 1;
+        setHistoryIndex(nextIdx);
+        try {
+          window.history.pushState({ loksewaIdx: nextIdx, route: next }, '');
+        } catch {
+          // Ignore pushState restrictions in sandboxed frames
+        }
+        return updated;
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [historyIndex]
+  );
+
+  const goBack = useCallback(() => {
+    setHistoryIndex((idx) => {
+      if (idx <= 0) return 0;
+      const target = idx - 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return target;
+    });
+  }, []);
+
+  const goForward = useCallback(() => {
+    setHistoryIndex((idx) => {
+      if (idx >= history.length - 1) return idx;
+      const target = idx + 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return target;
+    });
+  }, [history.length]);
+
+  // Seed initial history state and sync browser Back / Forward buttons
+  useEffect(() => {
+    try {
+      window.history.replaceState({ loksewaIdx: 0, route: { view: 'home' } }, '');
+    } catch {
+      // Ignore sandbox errors
+    }
+    const handlePop = (event: PopStateEvent) => {
+      const state = event.state as { loksewaIdx?: number } | null;
+      if (state && typeof state.loksewaIdx === 'number') {
+        setHistoryIndex((prev) =>
+          state.loksewaIdx! >= 0 && state.loksewaIdx! < history.length
+            ? state.loksewaIdx!
+            : prev
+        );
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    window.addEventListener('popstate', handlePop);
+    return () => window.removeEventListener('popstate', handlePop);
+  }, [history.length]);
+
+  // Keyboard Alt + Left / Right for app-level Back / Forward
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.altKey && e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goBack();
+      } else if (e.altKey && e.key === 'ArrowRight') {
+        e.preventDefault();
+        goForward();
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [goBack, goForward]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -93,13 +179,13 @@ export default function App() {
           <HomePage
             lang={lang}
             progress={progress}
-            onNavigate={setRoute}
+            onNavigate={navigate}
             onToggleBookmark={handleToggleBookmark}
             onRecordAttempt={handleRecordAttempt}
           />
         );
       case 'subjects':
-        return <SubjectsListPage lang={lang} onNavigate={setRoute} />;
+        return <SubjectsListPage lang={lang} onNavigate={navigate} />;
       case 'subject':
         return (
           <SubjectDetailPage
@@ -108,14 +194,14 @@ export default function App() {
             initialTopic={route.topic}
             lang={lang}
             progress={progress}
-            onNavigate={setRoute}
+            onNavigate={navigate}
             onToggleBookmark={handleToggleBookmark}
             onRecordAttempt={handleRecordAttempt}
           />
         );
       case 'exam':
         return (
-          <ExamDetailPage examId={route.examId} lang={lang} onNavigate={setRoute} />
+          <ExamDetailPage examId={route.examId} lang={lang} onNavigate={navigate} />
         );
       case 'iq':
         return (
@@ -141,14 +227,14 @@ export default function App() {
       case 'mock':
         return <MockTestPage lang={lang} onCompleteMock={handleCompleteMock} />;
       case 'previous':
-        return <PreviousQuestionsPage lang={lang} onNavigate={setRoute} />;
+        return <PreviousQuestionsPage lang={lang} onNavigate={navigate} />;
       case 'revision':
         return (
           <RevisionPage
             lang={lang}
             initialTab={route.tab}
             progress={progress}
-            onNavigate={setRoute}
+            onNavigate={navigate}
             onToggleBookmark={handleToggleBookmark}
             onRecordAttempt={handleRecordAttempt}
             onClearHistory={handleClearHistory}
@@ -163,11 +249,20 @@ export default function App() {
         route={route}
         lang={lang}
         bookmarkCount={progress.bookmarks.length}
-        onNavigate={setRoute}
+        onNavigate={navigate}
         onToggleLang={setLang}
       />
+      <HistoryNavBar
+        route={route}
+        lang={lang}
+        canGoBack={canGoBack}
+        canGoForward={canGoForward}
+        onBack={goBack}
+        onForward={goForward}
+        onNavigate={navigate}
+      />
       <main className="flex-1">{renderPage()}</main>
-      <Footer lang={lang} onNavigate={setRoute} />
+      <Footer lang={lang} onNavigate={navigate} />
     </div>
   );
 }

@@ -513,6 +513,43 @@ export const SUBJECTS: SubjectInfo[] = [
         sourceLabel: 'Survey Department / PSC Reference',
         sourceUrl: 'https://dos.gov.np/',
       },
+      {
+        id: 'ca-note-3',
+        title: {
+          en: 'Chhayanath National Park (13th National Park, 2025)',
+          ne: 'छायाँनाथ राष्ट्रिय निकुञ्ज (१३औं राष्ट्रिय निकुञ्ज, २०८२)',
+        },
+        summary: {
+          en: 'Declared by Nepal’s Cabinet on 29 August 2025 in Mugu District, Karnali Province.',
+          ne: '२०८२ भदौ (२९ अगस्ट २०२५) मा नेपाल सरकारद्वारा घोषित १३औं राष्ट्रिय निकुञ्ज।',
+        },
+        points: [
+          { en: 'Location: Mugum Karmarong Rural Municipality, Mugu District, Karnali Province.' },
+          { en: 'Core area: ~843.36 sq. km (buffer zone ~177.37 sq. km), carved from western Shey Phoksundo.' },
+        ],
+        publishedDate: 'August 2025',
+        sourceLabel: 'DNPWC Nepal',
+        sourceUrl: 'https://dnpwc.gov.np/',
+      },
+      {
+        id: 'ca-note-4',
+        title: {
+          en: 'Official Nepal Government Reference Portals for Lok Sewa',
+          ne: 'लोक सेवा तयारीका आधिकारिक सरकारी स्रोतहरू',
+        },
+        summary: {
+          en: 'Primary public sources used to structure and verify practice content on this website.',
+          ne: 'यस वेबसाइटका अभ्यास प्रश्न र तथ्यहरू प्रमाणित गर्न प्रयोग गरिएका आधिकारिक स्रोतहरू।',
+        },
+        points: [
+          { en: 'Public Service Commission (psc.gov.np): official syllabuses, notices, and exam schedules.' },
+          { en: 'Nepal Law Commission (lawcommission.gov.np): Constitution of Nepal 2072 and federal Acts.' },
+          { en: 'National Statistics Office (nsonepal.gov.np): National Census 2078 BS and economic accounts.' },
+          { en: 'Ministry of Foreign Affairs (mofa.gov.np): UN, SAARC, and BIMSTEC membership records.' },
+        ],
+        sourceLabel: 'Public Service Commission Nepal',
+        sourceUrl: 'https://psc.gov.np/',
+      },
     ],
   },
 ];

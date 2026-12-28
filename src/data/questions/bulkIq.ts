@@ -1,0 +1,61 @@
+import type { Question } from '../../types';
+import { makeQ } from './helper';
+
+const E: ['kharidar', 'nayab-subba', 'section-officer'] = ['kharidar', 'nayab-subba', 'section-officer'];
+const EA: ['kharidar', 'nayab-subba', 'section-officer', 'computer-operator'] = ['kharidar', 'nayab-subba', 'section-officer', 'computer-operator'];
+
+export const BULK_IQ_QUESTIONS: Question[] = [
+  // Verbal (25)
+  makeQ('iq-v-27', 'iq', 'Analogy', 'easy', EA, 'Pen : Write :: Knife : ?', ['Cut', 'Draw', 'Fold', 'Paint'], 0, 'A pen is used to write; a knife is used to cut.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-28', 'iq', 'Analogy', 'easy', EA, 'Bird : Nest :: Bee : ?', ['Web', 'Hive', 'Den', 'Stable'], 1, 'A bird lives in a nest; a bee lives in a hive.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-29', 'iq', 'Analogy', 'easy', E, 'Carpenter : Wood :: Blacksmith : ?', ['Clay', 'Cloth', 'Iron', 'Paper'], 2, 'A carpenter works with wood; a blacksmith works with iron.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-30', 'iq', 'Analogy', 'easy', E, 'Clock : Time :: Compass : ?', ['Speed', 'Weight', 'Direction', 'Depth'], 2, 'A clock indicates time; a compass indicates direction.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-31', 'iq', 'Analogy', 'medium', E, 'Library : Books :: Museum : ?', ['Artifacts', 'Trees', 'Trains', 'Medicines'], 0, 'A library houses books; a museum preserves artifacts.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-32', 'iq', 'Analogy', 'easy', E, 'Day : Night :: Summer : ?', ['Autumn', 'Rain', 'Winter', 'Noon'], 2, 'Day is opposite Night; Summer is opposite Winter.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-33', 'iq', 'Analogy', 'medium', E, 'Optician : Eyes :: Cardiologist : ?', ['Lungs', 'Heart', 'Bones', 'Skin'], 1, 'A cardiologist specializes in treating the heart.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-34', 'iq', 'Analogy', 'easy', E, 'Rupee : Nepal :: Yen : ?', ['China', 'South Korea', 'Japan', 'Thailand'], 2, 'The Yen is the currency of Japan, as the Rupee is of Nepal.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-35', 'iq', 'Odd one out', 'easy', EA, 'Pick the odd one out among these bodies of water:', ['Koshi', 'Karnali', 'Gandaki', 'Rara'], 3, 'Koshi, Karnali, and Gandaki are rivers; Rara is a lake.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-36', 'iq', 'Odd one out', 'easy', EA, 'Pick the odd one out among these shapes:', ['Circle', 'Ellipse', 'Sphere', 'Oval'], 2, 'Circle, Ellipse, and Oval are 2D curves; Sphere is a 3D solid.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-37', 'iq', 'Odd one out', 'easy', E, 'Which word does not belong with the others?', ['Apple', 'Mango', 'Carrot', 'Banana'], 2, 'Apple, Mango, and Banana are fruits; Carrot is a root vegetable.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-38', 'iq', 'Odd one out', 'medium', E, 'Select the odd number out: 11, 13, 17, 21', ['11', '13', '17', '21'], 3, '11, 13, and 17 are prime numbers; 21 = 3 × 7 is composite.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-39', 'iq', 'Odd one out', 'easy', E, 'Pick the odd instrument out:', ['Violin', 'Guitar', 'Flute', 'Sitar'], 2, 'Violin, Guitar, and Sitar are string instruments; Flute is a wind instrument.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-40', 'iq', 'Coding and decoding', 'medium', EA, 'If SKY is coded as TLZ (+1 each letter), how is SUN coded?', ['TVO', 'UWP', 'RTM', 'SUO'], 0, 'Shift each letter forward by +1: S→T, U→V, N→O = TVO.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-41', 'iq', 'Coding and decoding', 'medium', E, 'If A = 1, B = 2, ..., Z = 26, what is the sum for the word BED?', ['9', '11', '12', '14'], 1, 'B(2) + E(5) + D(4) = 11.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-42', 'iq', 'Coding and decoding', 'medium', E, 'In reverse alphabet coding (Z=1, Y=2, ..., A=26), what number represents X?', ['2', '3', '4', '5'], 1, 'Reverse position = 27 − forward position = 27 − 24 = 3.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-43', 'iq', 'Coding and decoding', 'hard', E, 'If TREE is reversed and written as EERT, how is LAMP written in the same rule?', ['PMAL', 'MPLA', 'PALM', 'APML'], 0, 'Reversing the letters of L-A-M-P produces P-M-A-L.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-44', 'iq', 'Alphabet series', 'easy', E, 'Complete the letter sequence: A, D, G, J, ?', ['L', 'M', 'N', 'O'], 1, 'Each letter advances by +3: A(1), D(4), G(7), J(10), M(13).', { iqCategory: 'verbal' }),
+  makeQ('iq-v-45', 'iq', 'Alphabet series', 'medium', E, 'Complete the pair series: AB, CD, EF, GH, ?', ['HI', 'IJ', 'JK', 'GI'], 1, 'Consecutive non-overlapping letter pairs lead to IJ.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-46', 'iq', 'Alphabet series', 'medium', E, 'Find the missing letter: M, O, Q, S, ?', ['T', 'U', 'V', 'W'], 1, 'Each letter skips one (+2): M(13), O(15), Q(17), S(19), U(21).', { iqCategory: 'verbal' }),
+  makeQ('iq-v-47', 'iq', 'Blood relations', 'medium', E, 'Anil is the brother of Sita. Sita is the daughter of Hari. How is Hari related to Anil?', ['Uncle', 'Father', 'Brother', 'Grandfather'], 1, 'Since Anil and Sita are siblings and Hari is Sita’s father, Hari is Anil’s father.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-48', 'iq', 'Blood relations', 'hard', E, 'M is N’s son. O is N’s brother. How is O related to M?', ['Father', 'Grandfather', 'Uncle', 'Cousin'], 2, 'O is the brother of M’s parent N, making O the uncle of M.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-49', 'iq', 'Direction and distance', 'easy', E, 'If you face South and turn 90° clockwise, which direction do you face?', ['East', 'West', 'North', 'South-East'], 1, 'Rotating 90° clockwise from South points directly West.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-50', 'iq', 'Direction and distance', 'medium', E, 'A runner moves 5 km West and then 5 km East. How far is the runner from the start?', ['0 km', '5 km', '10 km', '2.5 km'], 0, 'Walking 5 km East cancels the 5 km West displacement, returning to 0 km.', { iqCategory: 'verbal' }),
+  makeQ('iq-v-51', 'iq', 'Ranking and ordering', 'medium', E, 'If Bina is 5th from the top and 16th from the bottom in a merit list, how many candidates are listed?', ['19', '20', '21', '22'], 1, 'Total = 5 + 16 − 1 = 20 candidates.', { iqCategory: 'verbal' }),
+
+  // Numerical (25)
+  makeQ('iq-n-27', 'iq', 'Number series', 'easy', EA, 'Next term in series: 10, 20, 30, 40, ?', ['45', '50', '55', '60'], 1, 'Add 10 each step: 40 + 10 = 50.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-28', 'iq', 'Number series', 'easy', E, 'Next term in series: 2, 4, 8, 16, 32, ?', ['48', '56', '64', '72'], 2, 'Multiply each term by 2: 32 × 2 = 64.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-29', 'iq', 'Number series', 'easy', E, 'Find the missing number: 100, 90, 81, 73, ?', ['64', '65', '66', '67'], 2, 'Differences decrease: −10, −9, −8, then −7 ⇒ 73 − 7 = 66.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-30', 'iq', 'Number series', 'medium', E, 'Next number in cube series: 1, 8, 27, 64, ?', ['100', '121', '125', '216'], 2, 'Consecutive cubes: 1³, 2³, 3³, 4³, 5³ = 125.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-31', 'iq', 'Number series', 'medium', E, 'Complete the Fibonacci sequence: 1, 1, 2, 3, 5, 8, 13, ?', ['19', '20', '21', '22'], 2, 'Each term is the sum of the two previous terms: 8 + 13 = 21.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-32', 'iq', 'Number series', 'hard', E, 'Find the next number: 6, 12, 24, 48, ?', ['72', '84', '96', '108'], 2, 'Each term doubles: 48 × 2 = 96.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-33', 'iq', 'Number series', 'medium', E, 'Find the next term: 7, 14, 28, 56, ?', ['98', '104', '112', '120'], 2, 'Multiply by 2 each step: 56 × 2 = 112.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-34', 'iq', 'Number series', 'medium', E, 'Complete: 3, 6, 11, 18, 27, ?', ['36', '38', '40', '42'], 1, 'Differences are +3, +5, +7, +9, +11 ⇒ 27 + 11 = 38.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-35', 'iq', 'Missing numbers', 'medium', E, 'If (3, 5) → 16 and (4, 6) → 20, then (5, 7) → ?', ['22', '24', '26', '28'], 1, 'Pattern: 2 × (a + b). Thus 2 × (5 + 7) = 24.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-36', 'iq', 'Mathematical operations', 'easy', EA, 'Evaluate using BODMAS: 12 + 6 ÷ 2 × 3', ['21', '27', '18', '15'], 0, '6 ÷ 2 = 3; 3 × 3 = 9; 12 + 9 = 21.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-37', 'iq', 'Mathematical operations', 'medium', E, 'If × means +, and + means −, evaluate: 10 × 5 + 4', ['9', '11', '14', '19'], 1, 'Substitute symbols: 10 + 5 − 4 = 11.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-38', 'iq', 'Percentages', 'easy', EA, 'What is 10% of 850?', ['80', '85', '90', '95'], 1, 'Divide by 10: 850 ÷ 10 = 85.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-39', 'iq', 'Percentages', 'medium', E, 'A jacket marked at NPR 1,000 has a 15% discount. What is the selling price?', ['NPR 800', 'NPR 850', 'NPR 875', 'NPR 900'], 1, 'Discount = 150. Selling price = 1,000 − 150 = NPR 850.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-40', 'iq', 'Percentages', 'hard', E, 'A number decreases by 20% from 250. What is the new value?', ['190', '200', '210', '220'], 1, '20% of 250 = 50. New value = 250 − 50 = 200.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-41', 'iq', 'Ratio and proportion', 'easy', E, 'Simplify the ratio 18 : 24 to its lowest terms.', ['2 : 3', '3 : 4', '4 : 5', '6 : 8'], 1, 'Divide both sides by HCF(18, 24) = 6 ⇒ 3 : 4.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-42', 'iq', 'Ratio and proportion', 'medium', E, 'If 3 : 5 = x : 25, what is the value of x?', ['12', '15', '18', '20'], 1, 'x = (3 × 25) / 5 = 15.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-43', 'iq', 'Average', 'easy', E, 'Find the average of 4, 8, 12, and 16.', ['8', '10', '12', '14'], 1, 'Sum = 40; Average = 40 ÷ 4 = 10.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-44', 'iq', 'Average', 'medium', E, 'The average of 3 numbers is 20. If two of them are 15 and 25, what is the third?', ['15', '20', '25', '30'], 1, 'Total = 60. Third number = 60 − (15 + 25) = 20.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-45', 'iq', 'Profit and loss', 'easy', E, 'A pen bought for NPR 40 is sold for NPR 50. What is the profit percentage?', ['20%', '25%', '10%', '15%'], 1, 'Profit = 10; Profit % = (10 / 40) × 100 = 25%.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-46', 'iq', 'Profit and loss', 'medium', E, 'An item costing NPR 600 is sold at a 20% loss. What is the selling price?', ['NPR 450', 'NPR 480', 'NPR 500', 'NPR 520'], 1, 'Loss = 120; Selling price = 600 − 120 = NPR 480.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-47', 'iq', 'Time and work', 'medium', E, 'If 12 taps fill a tank in 4 hours, how many hours will 6 taps take?', ['6 hours', '8 hours', '10 hours', '12 hours'], 1, 'Inverse proportion: (12 × 4) ÷ 6 = 8 hours.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-48', 'iq', 'Time and distance', 'easy', E, 'A cyclist travels at 15 km/h for 4 hours. How far does the cyclist travel?', ['45 km', '50 km', '60 km', '75 km'], 2, 'Distance = Speed × Time = 15 × 4 = 60 km.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-49', 'iq', 'Time and distance', 'medium', E, 'How long does it take to drive 240 km at a constant speed of 60 km/h?', ['3 hours', '4 hours', '5 hours', '6 hours'], 1, 'Time = Distance ÷ Speed = 240 ÷ 60 = 4 hours.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-50', 'iq', 'Clock reasoning', 'medium', E, 'What is the angle between clock hands at 3:00 sharp?', ['60°', '75°', '90°', '120°'], 2, 'Each hour mark is 30°. From 12 to 3 is 3 × 30° = 90°.', { iqCategory: 'numerical' }),
+  makeQ('iq-n-51', 'iq', 'Calendar', 'medium', E, 'If today is Wednesday, what day of the week will it be 10 days from today?', ['Friday', 'Saturday', 'Sunday', 'Monday'], 1, '10 mod 7 = 3. Three days after Wednesday is Saturday.', { iqCategory: 'numerical' }),
+];

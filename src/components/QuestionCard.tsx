@@ -167,13 +167,15 @@ export function QuestionCard({
           })}
         </div>
 
-        {/* Action Buttons */}
+        {/* Action Buttons — Always balanced Previous / Submit / Next bar */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
           <div className="flex items-center gap-2">
-            {onPrevious && (
+            {totalCount !== undefined && totalCount > 1 && (
               <button
+                type="button"
                 onClick={onPrevious}
-                className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap"
+                disabled={!onPrevious}
+                className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-[#102A43] transition-colors hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-300 whitespace-nowrap"
               >
                 <ChevronLeft className="h-4 w-4" />
                 {t(UI_TEXT.common.previousQuestion, lang)}
@@ -181,9 +183,10 @@ export function QuestionCard({
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {!isSubmitted ? (
               <button
+                type="button"
                 onClick={onSubmit}
                 disabled={selectedOption === null}
                 className="h-11 rounded-lg bg-[#2563EB] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 whitespace-nowrap"
@@ -191,15 +194,29 @@ export function QuestionCard({
                 {t(UI_TEXT.common.submitAnswer, lang)}
               </button>
             ) : (
-              onNext && (
+              totalCount !== undefined &&
+              totalCount > 1 && (
                 <button
+                  type="button"
                   onClick={onNext}
-                  className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-[#102A43] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#1E3A5F] whitespace-nowrap"
+                  disabled={!onNext}
+                  className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-[#102A43] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#1E3A5F] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 whitespace-nowrap"
                 >
                   {t(UI_TEXT.common.nextQuestion, lang)}
                   <ChevronRight className="h-4 w-4" />
                 </button>
               )
+            )}
+            {!isSubmitted && totalCount !== undefined && totalCount > 1 && (
+              <button
+                type="button"
+                onClick={onNext}
+                disabled={!onNext}
+                className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-[#102A43] transition-colors hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-300 whitespace-nowrap"
+              >
+                {t(UI_TEXT.common.nextQuestion, lang)}
+                <ChevronRight className="h-4 w-4" />
+              </button>
             )}
           </div>
         </div>
